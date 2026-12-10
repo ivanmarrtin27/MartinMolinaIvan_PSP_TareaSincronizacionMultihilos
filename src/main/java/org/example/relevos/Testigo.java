@@ -1,16 +1,22 @@
 package org.example.relevos;
 
+/**
+ * Recurso compartido (monitor) que controla el turno del testigo.
+ */
 public class Testigo {
 
+    // corredor al que le toca el turno
     private int siguiente = 0;
     private boolean carreraIniciada = false;
 
     /**
-     * El corredor espera hasta que le toque su turno y la carrera haya empezado.
+     * El corredor espera hasta que la carrera arranque y sea su turno.
      */
     public synchronized void esperarTurno(int numeroHilo) {
+        // mientras no sea su turno o no haya salida, espera
         while (!carreraIniciada || siguiente != numeroHilo) {
             try {
+                // el hilo se pone en la cola de espera wait del objeto
                 wait();
             } catch (InterruptedException e) {
                 System.out.println(e.getMessage());
@@ -21,11 +27,12 @@ public class Testigo {
     }
 
     /**
-     * Da la salida: el hilo 1 puede empezar a correr.
+     * Da la salida y despierta a los corredores en espera.
      */
     public synchronized void iniciarCarrera() {
         carreraIniciada = true;
         siguiente = 1;
+        // despierta a todos; solo el 1 continúa
         notifyAll();
     }
 
@@ -34,6 +41,7 @@ public class Testigo {
      */
     public synchronized void pasarTestigo() {
         siguiente++;
+        // notifyAll porque varios hilos pueden estar en wait
         notifyAll();
     }
 }

@@ -2,6 +2,9 @@ package org.example.supermarket;
 
 import java.util.Objects;
 
+/**
+ * Caja del supermercado: un solo cliente a la vez.
+ */
 public class Caja {
 
     private static final long TIEMPO_ATENCION_MS = 500;
@@ -22,6 +25,7 @@ public class Caja {
         return numero;
     }
 
+    // método sincronizado (monitor): un cliente a la vez por caja
     public synchronized void cobrar(int idCliente, double importe) {
         System.out.println("Cliente " + idCliente + " está pagando en la caja " + numero
                 + " (" + String.format("%.2f", importe) + " \u20AC).");
@@ -32,6 +36,7 @@ public class Caja {
             System.out.println("La atención en la caja " + numero + " ha sido interrumpida.");
             Thread.currentThread().interrupt();
         }
+        // actualiza las ganancias del supermercado
         superMarket.sumarResultados(importe);
         System.out.println("Cliente " + idCliente + " ha terminado en la caja " + numero + ".");
     }

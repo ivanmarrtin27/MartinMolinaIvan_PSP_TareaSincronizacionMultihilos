@@ -4,10 +4,10 @@ import java.util.Objects;
 import java.util.Random;
 
 /**
- * Hilo que simula a un cliente: compra un tiempo aleatorio, elige caja y paga.
+ * Hilo cliente: compra, elige caja y paga.
  */
 public class Cliente implements Runnable {
-    
+
     private static final int TIEMPO_COMPRA_MIN_MS = 500;
     private static final int TIEMPO_COMPRA_MAX_MS = 2000;
     private static final double PAGO_MIN = 1.0;
@@ -32,6 +32,7 @@ public class Cliente implements Runnable {
 
     @Override
     public void run() {
+        // simula el tiempo de compra (aleatorio)
         try {
             int tiempoCompra = TIEMPO_COMPRA_MIN_MS
                     + generador.nextInt(TIEMPO_COMPRA_MAX_MS - TIEMPO_COMPRA_MIN_MS + 1);
@@ -44,13 +45,14 @@ public class Cliente implements Runnable {
             return;
         }
 
+        // elige una caja al azar y calcula el importe
         int indiceCaja = generador.nextInt(cajas.length);
         double importe = PAGO_MIN + (PAGO_MAX - PAGO_MIN) * generador.nextDouble();
-        // Redondeamos a dos decimales para el pago.
         importe = Math.round(importe * 100.0) / 100.0;
 
         System.out.println("Cliente " + id + " se coloca en la cola de la caja "
                 + cajas[indiceCaja].getNumero() + ".");
+        // paga en la caja (synchronized dentro de cobrar)
         cajas[indiceCaja].cobrar(id, importe);
     }
 }

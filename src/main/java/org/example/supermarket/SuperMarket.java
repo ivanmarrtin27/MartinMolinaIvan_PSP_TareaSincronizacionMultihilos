@@ -1,7 +1,11 @@
 package org.example.supermarket;
 
+/**
+ * Supermercado: gestiona las cajas y acumula las ganancias.
+ */
 public class SuperMarket {
 
+    // ganancias totales (recurso compartido)
     private double resultados;
     private final Caja[] cajas;
     private final int numeroClientes;
@@ -22,6 +26,7 @@ public class SuperMarket {
         }
     }
 
+    // sincronizado: evita condiciones de carrera al sumar ganancias
     public synchronized void sumarResultados(double pago) {
         if (pago < 0) {
             throw new IllegalArgumentException("ERROR: El pago no puede ser negativo.");
@@ -41,15 +46,20 @@ public class SuperMarket {
         return numeroClientes;
     }
 
+    /**
+     * Lanza un hilo por cliente y espera a que todos terminen.
+     */
     public void abrir() {
         Thread[] hilosClientes = new Thread[numeroClientes];
 
+        // creamos e iniciamos un hilo por cada cliente
         for (int i = 0; i < numeroClientes; i++) {
             int idCliente = i + 1;
             hilosClientes[i] = new Thread(new Cliente(idCliente, cajas), "Cliente-" + idCliente);
             hilosClientes[i].start();
         }
 
+        // esperamos a que terminen para cerrar el supermercado
         for (Thread hilo : hilosClientes) {
             try {
                 hilo.join();

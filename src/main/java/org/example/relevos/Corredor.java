@@ -2,6 +2,9 @@ package org.example.relevos;
 
 import java.util.Objects;
 
+/**
+ * Hilo corredor: espera su turno, corre y pasa el testigo.
+ */
 public class Corredor implements Runnable {
 
     private static final int NUMERO_CORREDORES = 4;
@@ -22,25 +25,36 @@ public class Corredor implements Runnable {
 
     @Override
     public void run() {
-        // Esperamos la señal de salida y nuestro turno con el testigo.
+        // espera a que le toque el turno
         testigo.esperarTurno(numeroHilo);
 
         System.out.println("Soy el hilo " + numeroHilo + ", corriendo...");
 
+        // simula el tiempo de carrera
         try {
             Thread.sleep(TIEMPO_CARRERA_MS);
         } catch (InterruptedException e) {
             System.out.println(e.getMessage());
-            System.out.println("El hilo " + numeroHilo + " ha sido interrumpido mientras corría.");
             Thread.currentThread().interrupt();
         }
 
         if (numeroHilo < NUMERO_CORREDORES) {
             System.out.println("Terminé. Paso el testigo al hilo " + (numeroHilo + 1));
-            testigo.pasarTestigo();
         } else {
             System.out.println("Terminé!");
-            testigo.pasarTestigo();
         }
+
+        System.out.println("Espero 2 segundos antes de pasar el testigo...");
+
+        // espera 2 s antes de pasar el testigo
+        try {
+            Thread.sleep(TIEMPO_CARRERA_MS);
+        } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
+            Thread.currentThread().interrupt();
+        }
+
+        // libera el turno al siguiente corredor
+        testigo.pasarTestigo();
     }
 }

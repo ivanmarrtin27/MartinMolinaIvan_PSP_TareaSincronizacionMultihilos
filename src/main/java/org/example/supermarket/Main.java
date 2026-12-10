@@ -2,7 +2,9 @@ package org.example.supermarket;
 
 import org.iesalandalus.programacion.utilidades.Entrada;
 
-
+/**
+ * Lee M (clientes) y N (cajas) por args o por teclado y abre el supermercado.
+ */
 public class Main {
 
     public static void main(String[] args) {
@@ -10,7 +12,7 @@ public class Main {
         int numeroCajas;
 
         if (args.length >= 2) {
-
+            // M y N vienen por línea de comandos
             try {
                 numeroClientes = Integer.parseInt(args[0]);
                 numeroCajas = Integer.parseInt(args[1]);
@@ -26,6 +28,7 @@ public class Main {
         } else if (args.length > 0) {
             throw new IllegalArgumentException("ERROR: Se deben indicar M (clientes) y N (cajas).");
         } else {
+            // si no hay args, se piden por teclado
             System.out.print("Introduce el número de clientes (M): ");
             numeroClientes = Entrada.entero();
             System.out.print("Introduce el número de cajas (N): ");
