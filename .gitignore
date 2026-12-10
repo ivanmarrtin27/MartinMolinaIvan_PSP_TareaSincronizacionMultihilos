@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+out/
+bin/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+# Mantener .vscode/versionado para que Run resuelva Entrada (libs/*.jar).
+
+# Cursor y transcripciones de agente
+.cursor/
+agent-transcripts/
+
+# Compilados y temporales
+*.class
+*.log
+*.tmp
+*~
+*.swp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'com.github.JRJimenezReyes:entrada:1.0.3'
+    // JAR local para que el IDE (jdt.ls) resuelva Entrada aunque no importe Gradle.
+    implementation files('libs/entrada-1.0.3.jar')
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'org.example.relevos.Main'
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.register('runRelevos', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta org.example.relevos.Main'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.example.relevos.Main'
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+tasks.register('runSuperMarket', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta org.example.supermarket.Main'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.example.supermarket.Main'
+    standardInput = System.in
+    systemProperty 'file.encoding', 'UTF-8'
+}

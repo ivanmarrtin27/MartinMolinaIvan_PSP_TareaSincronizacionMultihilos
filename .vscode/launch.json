@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "SuperMarket Main",
+      "request": "launch",
+      "mainClass": "org.example.supermarket.Main",
+      "classPaths": [
+        "${workspaceFolder}/build/classes/java/main",
+        "${workspaceFolder}/libs/entrada-1.0.3.jar"
+      ],
+      "preLaunchTask": "gradle: compileJava",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "SuperMarket (args 5 2)",
+      "request": "launch",
+      "mainClass": "org.example.supermarket.Main",
+      "classPaths": [
+        "${workspaceFolder}/build/classes/java/main",
+        "${workspaceFolder}/libs/entrada-1.0.3.jar"
+      ],
+      "args": "5 2",
+      "preLaunchTask": "gradle: compileJava",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Relevos",
+      "request": "launch",
+      "mainClass": "org.example.relevos.Main",
+      "classPaths": [
+        "${workspaceFolder}/build/classes/java/main",
+        "${workspaceFolder}/libs/entrada-1.0.3.jar"
+      ],
+      "preLaunchTask": "gradle: compileJava",
+      "console": "integratedTerminal"
+    }
+  ]
+}
